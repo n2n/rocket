@@ -3,8 +3,9 @@
 	use rocket\core\model\AnglTemplateModel;
 use n2n\core\N2N;
 use rocket\core\model\Rocket;
+use n2n\core\config\WebConfig;
 
-	$view = HtmlView::view($this);
+$view = HtmlView::view($this);
 	$html = HtmlView::html($view);
 	
 	if (isset($_SERVER['ROCKET_DEV'])) {
@@ -55,4 +56,6 @@ use rocket\core\model\Rocket;
 
 <rocket-root data-rocket-angl-data="<?php $html->out(json_encode($anglTemplateModel->createData($view->getControllerContext()))) ?>"
 		data-rocket-assets-url="<?php $html->out($html->meta()->getAssetUrl(null, 'rocket')) ?>"
-		data-locale-id="<?php $html->out($view->getN2nLocale()->toWebId(true)) ?>"></rocket-root>
+		data-locale-id="<?php $html->out($view->getN2nLocale()->toWebId(true)) ?>"
+		data-csrf-token="<?php $html->out($view->getHttpContext()->getSession()->getCsrfToken()) ?>"
+		data-csrf-token-header-name="<?php $html->out($view->lookup(WebConfig::class)->getRequestCsrfTokenHeaderName()) ?>"></rocket-root>

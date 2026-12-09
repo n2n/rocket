@@ -10,6 +10,8 @@ export class AppStateService {
 	user!: User;
 	pageName!: string;
 	assetsUrl!: string;
+	csrfToken?: string|null;
+	csrfTokenHeaderName?: string;
 
 	constructor() { }
 }
