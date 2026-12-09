@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, Injector, LOCALE_ID } from '@angular/core';
+import { Component, ElementRef, OnInit, Injector } from '@angular/core';
 import { TranslationService } from './util/i18n/translation.service';
 import { Extractor } from './util/mapping/extractor';
 import { UiMenuGroup } from './ui/structure/model/ui-menu';
@@ -9,7 +9,6 @@ import { User } from './op/user/bo/user';
 import { UiNavPoint } from './ui/util/model/ui-nav-point';
 import { PlatformService } from './util/nav/platform.service';
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { SiBuildTypes } from './si/build/si-build-types';
 import {MenuGroupLocalStorage} from './ui/util/model/menu-group-local-storage';
 import { SiUiFactory } from './si/build/si-ui-factory';
 
@@ -50,6 +49,8 @@ export class AppComponent implements OnInit {
 
 		this.appState.assetsUrl = this.elemRef.nativeElement.getAttribute('data-rocket-assets-url');
 		this.appState.localeId = this.elemRef.nativeElement.getAttribute('data-locale-id');
+		this.appState.csrfToken = this.elemRef.nativeElement.getAttribute('data-csrf-token');
+		this.appState.csrfTokenHeaderName = this.elemRef.nativeElement.getAttribute('data-csrf-token-header-name');
 	}
 
 	navRouterLink(navPoint: UiNavPoint): string {

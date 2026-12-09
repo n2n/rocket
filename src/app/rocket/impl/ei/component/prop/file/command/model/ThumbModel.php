@@ -125,12 +125,12 @@ class ThumbModel implements Dispatchable{
 	
 	public function save() {
 		$imageDimensions = [];
-		if (isset($this->groupedImageDimensionOptions[$this->selectedStr])) {
-			foreach (array_keys($this->groupedImageDimensionOptions[$this->selectedStr]) as $imageDimensionStr) {
+		if (isset($this->groupedImageDimensionOptions[(string) $this->selectedStr])) {
+			foreach (array_keys($this->groupedImageDimensionOptions[(string) $this->selectedStr]) as $imageDimensionStr) {
 				$imageDimensions[] = $this->imageDimensions[$imageDimensionStr];
 			}
-		} else if (isset($this->imageDimensions[$this->selectedStr])) {
-			$imageDimensions[] = $this->imageDimensions[$this->selectedStr];
+		} else if (isset($this->imageDimensions[(string) $this->selectedStr])) {
+			$imageDimensions[] = $this->imageDimensions[(string) $this->selectedStr];
 		}
 		
 		foreach ($imageDimensions as $imageDimension) {
@@ -163,7 +163,7 @@ class ThumbModel implements Dispatchable{
 // 	} else {
 // 		// @todo: @_POST['anschneiden'] has to be inverted, in order to give correct result!
 // 		$resizeModel->updateThumb($dimension, $_POST['xwert'], $_POST['ywert'], $_POST['ausschnittbreite'],
-// 				$_POST['ausschnitthoehe'], !(boolean) $_POST['anschneiden']);
+// 				$_POST['ausschnitthoehe'], !(bool) $_POST['anschneiden']);
 	
 // 		$mc->addInfo($text->get('image_resize_thumb_created',
 // 				array('width' => $dimension->getWidth(), 'height' => $dimension->getHeight())));
