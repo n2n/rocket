@@ -259,7 +259,7 @@ class EnumEiPropNature extends DraftablePropertyEiPropNatureAdapter {
 		$backedValue = $this->unitValueToBackedValue($eiu->field()->getValue());
 		$options = $this->getOptions();
 		
-		return GuiFields::out(SiFields::stringOut($options[$backedValue] ?? $backedValue));
+		return GuiFields::out(SiFields::stringOut($options[$backedValue ?? ''] ?? $backedValue));
 	}
 	
 //	public function buildManagedFilterProp(EiFrame $eiFrame): ?FilterProp  {
